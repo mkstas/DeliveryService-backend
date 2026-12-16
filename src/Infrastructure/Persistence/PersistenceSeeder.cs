@@ -46,6 +46,7 @@ namespace Infrastructure.Persistence
 
             await context.SaveChangesAsync();
 
+            await IngredientSeeder.SeedAsync(context);
             await DemoDataSeeder.SeedAsync(context);
         }
 

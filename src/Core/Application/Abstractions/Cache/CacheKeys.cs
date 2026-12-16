@@ -63,6 +63,11 @@ namespace Application.Abstractions.Cache
             public const string All = "categories:all";
         }
 
+        internal class Ingredients
+        {
+            public const string All = "ingredients:all";
+        }
+
         /// <summary>
         /// Cache keys for specifications.
         /// </summary>

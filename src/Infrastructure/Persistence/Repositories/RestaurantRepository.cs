@@ -31,7 +31,6 @@ namespace Infrastructure.Persistence.Repositories
             var query = context.Restaurants
                 .Include(r => r.Addresses)
                 .Include(r => r.Users)
-                .Include(r => r.Ingredients)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -49,7 +48,6 @@ namespace Infrastructure.Persistence.Repositories
             return await context.Restaurants
                 .Include(r => r.Addresses)
                 .Include(r => r.Users)
-                .Include(r => r.Ingredients)
                 .FirstOrDefaultAsync(r => r.Id == restaurantId);
         }
 
@@ -59,7 +57,6 @@ namespace Infrastructure.Persistence.Repositories
             return await context.Restaurants
                 .Include(r => r.Addresses)
                 .Include(r => r.Users)
-                .Include(r => r.Ingredients)
                 .FirstOrDefaultAsync(r => r.Users.Any(u => u.Id == userId));
         }
 

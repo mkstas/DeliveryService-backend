@@ -189,51 +189,6 @@ namespace Presentation.Controllers
         }
 
         /// <summary>
-        /// Adds an ingredient to the restaurant assigned to the current user.
-        /// </summary>
-        /// <param name="request">The restaurant ingredient request.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>201 Created</c> response.</returns>
-        [HttpPost("me/ingredients")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> AddMyRestaurantIngredientAsync([FromBody] AddMyRestaurantIngredientRequest request)
-        {
-            await restaurantService.AddUserRestaurantIngredientAsync(User.GetCurrentId(), request);
-
-            return Created();
-        }
-
-        /// <summary>
-        /// Updates an ingredient of the restaurant assigned to the current user.
-        /// </summary>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <param name="request">The restaurant ingredient update request.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>200 OK</c> response.</returns>
-        [HttpPut("me/ingredients/{ingredientId:guid}")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> UpdateMyRestaurantIngredientAsync(
-            [FromRoute] Guid ingredientId,
-            [FromBody] UpdateRestaurantIngredientRequest request)
-        {
-            await restaurantService.UpdateUserRestaurantIngredientAsync(User.GetCurrentId(), ingredientId, request);
-
-            return Ok();
-        }
-
-        /// <summary>
-        /// Removes an ingredient from the restaurant assigned to the current user.
-        /// </summary>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>204 No Content</c> response.</returns>
-        [HttpDelete("me/ingredients/{ingredientId:guid}")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> RemoveMyRestaurantIngredientAsync([FromRoute] Guid ingredientId)
-        {
-            await restaurantService.RemoveUserRestaurantIngredientAsync(User.GetCurrentId(), ingredientId);
-
-            return NoContent();
-        }
-
-        /// <summary>
         /// Adds an address to a restaurant.
         /// </summary>
         /// <param name="request">The restaurant address addition request.</param>
@@ -283,54 +238,5 @@ namespace Presentation.Controllers
             return Ok();
         }
 
-        /// <summary>
-        /// Adds an ingredient to a restaurant.
-        /// </summary>
-        /// <param name="request">The restaurant ingredient addition request.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>201 Created</c> response.</returns>
-        [HttpPost("ingredients")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> AddRestaurantIngredientAsync([FromBody] AddRestaurantIngredientRequest request)
-        {
-            await restaurantService.AddRestaurantIngredientAsync(request.RestaurantId, request);
-
-            return Created();
-        }
-
-        /// <summary>
-        /// Updates a restaurant ingredient.
-        /// </summary>
-        /// <param name="restaurantId">The restaurant identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <param name="request">The restaurant ingredient update request.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>200 OK</c> response.</returns>
-        [HttpPut("{restaurantId:guid}/ingredients/{ingredientId:guid}")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> UpdateRestaurantIngredientAsync(
-            [FromRoute] Guid restaurantId,
-            [FromRoute] Guid ingredientId,
-            [FromBody] UpdateRestaurantIngredientRequest request)
-        {
-            await restaurantService.UpdateRestaurantIngredientAsync(restaurantId, ingredientId, request);
-
-            return Ok();
-        }
-
-        /// <summary>
-        /// Removes an ingredient from a restaurant.
-        /// </summary>
-        /// <param name="restaurantId">The restaurant identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <returns>A task that represents the asynchronous operation. The result contains a <c>204 No Content</c> response.</returns>
-        [HttpDelete("{restaurantId:guid}/ingredients/{ingredientId:guid}")]
-        [HasPermission(Permissions.Restaurants.Update)]
-        public async Task<ActionResult> RemoveRestaurantIngredientAsync(
-            [FromRoute] Guid restaurantId,
-            [FromRoute] Guid ingredientId)
-        {
-            await restaurantService.RemoveRestaurantIngredientAsync(restaurantId, ingredientId);
-
-            return NoContent();
-        }
     }
 }

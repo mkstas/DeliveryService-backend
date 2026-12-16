@@ -49,22 +49,11 @@ namespace Infrastructure.Persistence
 
             await context.SaveChangesAsync();
 
-            for (var i = 0; i < restaurants.Count; i++)
-            {
-                foreach (var ingredientName in DemoDataCatalog.GetIngredientNames(i))
-                {
-                    restaurants[i].AddIngredient(ingredientName);
-                }
-            }
-
-            await context.SaveChangesAsync();
-
+            var ingredients = await context.Ingredients.ToListAsync();
             var dishes = new List<Dish>();
 
             for (var restaurantIndex = 0; restaurantIndex < restaurants.Count; restaurantIndex++)
             {
-                var ingredients = restaurants[restaurantIndex].Ingredients.ToList();
-
                 for (var dishIndex = 0; dishIndex < DemoDataCatalog.Dishes.Count; dishIndex++)
                 {
                     var template = DemoDataCatalog.Dishes[dishIndex];

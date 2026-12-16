@@ -17,12 +17,15 @@ namespace Application.DTOs.Dishes
 
         public List<Guid>? RestaurantIds { get; set; }
 
+        public List<Guid>? IngredientIds { get; set; }
+
         public bool IsEmpty =>
             string.IsNullOrWhiteSpace(Search) &&
             MinPrice is null &&
             MaxPrice is null &&
             CategoryId is null &&
-            (RestaurantIds is null || RestaurantIds.Count == 0);
+            (RestaurantIds is null || RestaurantIds.Count == 0) &&
+            (IngredientIds is null || IngredientIds.Count == 0);
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

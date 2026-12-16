@@ -31,6 +31,7 @@ namespace Infrastructure.Persistence
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
             services.AddScoped<ICategoryRespository, CategoryRespository>();
+            services.AddScoped<IIngredientRepository, IngredientRepository>();
             services.AddScoped<ISpecificationRespository, SpecificationRespository>();
             services.AddScoped<IDishRepository, DishRepository>();
             services.AddScoped<IIngredientRepository, IngredientRepository>();

@@ -19,10 +19,6 @@ namespace Infrastructure.Persistence.Configurations
                    .ValueGeneratedOnAdd()
                    .HasColumnName("id");
 
-            builder.Property(i => i.RestaurantId)
-                   .IsRequired()
-                   .HasColumnName("restaurant_id");
-
             builder.Property(i => i.Name)
                    .IsRequired()
                    .HasColumnName("name");
@@ -35,11 +31,7 @@ namespace Infrastructure.Persistence.Configurations
                    .IsRequired()
                    .HasColumnName("updated_at");
 
-            builder.HasOne(i => i.Restaurant)
-                   .WithMany(r => r.Ingredients)
-                   .HasForeignKey(i => i.RestaurantId)
-                   .OnDelete(DeleteBehavior.Cascade);
+            builder.HasIndex(i => i.Name).IsUnique();
         }
     }
 }
-

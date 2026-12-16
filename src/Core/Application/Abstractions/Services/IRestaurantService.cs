@@ -71,28 +71,6 @@ namespace Application.Abstractions.Services
         Task RemoveUserRestaurantAddressAsync(Guid userId, Guid addressId);
 
         /// <summary>
-        /// Adds an ingredient to the restaurant assigned to the specified user.
-        /// </summary>
-        /// <param name="userId">The user identifier.</param>
-        /// <param name="request">The request to add ingredient.</param>
-        Task AddUserRestaurantIngredientAsync(Guid userId, AddMyRestaurantIngredientRequest request);
-
-        /// <summary>
-        /// Updates an ingredient of the restaurant assigned to the specified user.
-        /// </summary>
-        /// <param name="userId">The user identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <param name="request">The request to update ingredient.</param>
-        Task UpdateUserRestaurantIngredientAsync(Guid userId, Guid ingredientId, UpdateRestaurantIngredientRequest request);
-
-        /// <summary>
-        /// Removes an ingredient from the restaurant assigned to the specified user.
-        /// </summary>
-        /// <param name="userId">The user identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        Task RemoveUserRestaurantIngredientAsync(Guid userId, Guid ingredientId);
-
-        /// <summary>
         /// Assigns a user to the specified restaurant.
         /// </summary>
         /// <param name="restaurantId">The restaurant identifier.</param>
@@ -127,28 +105,6 @@ namespace Application.Abstractions.Services
         /// <param name="addressId">The restaurant address identifier.</param>
         /// <param name="request">The request to update address.</param>
         Task UpdateRestaurantAddressAsync(Guid restaurantId, Guid addressId, UpdateRestaurantAddressRequest request);
-
-        /// <summary>
-        /// Adds an ingredient to the specified restaurant.
-        /// </summary>
-        /// <param name="restaurantId">The restaurant identifier.</param>
-        /// <param name="request">The request to add ingredient.</param>
-        Task AddRestaurantIngredientAsync(Guid restaurantId, AddRestaurantIngredientRequest request);
-
-        /// <summary>
-        /// Updates the specified ingredient.
-        /// </summary>
-        /// <param name="restaurantId">The restaurant identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        /// <param name="request">The request to update ingredient.</param>
-        Task UpdateRestaurantIngredientAsync(Guid restaurantId, Guid ingredientId, UpdateRestaurantIngredientRequest request);
-
-        /// <summary>
-        /// Removes an ingredient from the specified restaurant.
-        /// </summary>
-        /// <param name="restaurantId">The restaurant identifier.</param>
-        /// <param name="ingredientId">The ingredient identifier.</param>
-        Task RemoveRestaurantIngredientAsync(Guid restaurantId, Guid ingredientId);
 
         /// <summary>
         /// Uploads and assigns an image to the specified restaurant.

@@ -30,6 +30,7 @@ namespace Domain.Abstractions.Repositories
         /// <param name="minPrice">Optional inclusive minimum price.</param>
         /// <param name="maxPrice">Optional inclusive maximum price.</param>
         /// <param name="restaurantIds">Optional restaurant identifiers to restrict the result.</param>
+        /// <param name="ingredientIds">Optional ingredient identifiers that every returned dish must contain.</param>
         /// <returns>The matching dishes.</returns>
         Task<List<Dish>> GetDishesAsync(
             string? search = null,
@@ -37,7 +38,8 @@ namespace Domain.Abstractions.Repositories
             Guid? categoryId = null,
             decimal? minPrice = null,
             decimal? maxPrice = null,
-            IReadOnlyCollection<Guid>? restaurantIds = null);
+            IReadOnlyCollection<Guid>? restaurantIds = null,
+            IReadOnlyCollection<Guid>? ingredientIds = null);
 
         /// <summary>
         /// Updates the specified dish.

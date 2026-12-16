@@ -167,6 +167,25 @@ namespace Domain.Abstractions.Permissions
             ];
         }
 
+        public static class Ingredients
+        {
+            public const string Create = "ingredients.create";
+
+            public const string Read = "ingredients.read";
+
+            public const string Update = "ingredients.update";
+
+            public const string Delete = "ingredients.delete";
+
+            public static readonly Definition[] Catalog =
+            [
+                new(Create, "Создание ингредиентов"),
+                new(Read, "Чтение ингредиентов"),
+                new(Update, "Обновление ингредиентов"),
+                new(Delete, "Удаление ингредиентов"),
+            ];
+        }
+
         /// <summary>
         /// Permissions related to specification management.
         /// </summary>
@@ -362,7 +381,7 @@ namespace Domain.Abstractions.Permissions
         /// The catalog of all permission definitions in the system.
         /// </summary>
         public static readonly Definition[] All = [.. Self.Catalog, .. Roles.Catalog, .. Users.Catalog, .. Restaurants.Catalog,
-            .. Categories.Catalog, ..Specifications.Catalog, .. Dishes.Catalog, .. DishSpecifications.Catalog,
+            .. Categories.Catalog, .. Ingredients.Catalog, ..Specifications.Catalog, .. Dishes.Catalog, .. DishSpecifications.Catalog,
             .. CartItems.Catalog, .. Orders.Catalog];
 
         /// <summary>
@@ -412,6 +431,7 @@ namespace Domain.Abstractions.Permissions
                 Categories.Read,
                 Categories.Update,
                 Categories.Delete,
+                Ingredients.Read,
                 Specifications.Create,
                 Specifications.Read,
                 Specifications.Update,

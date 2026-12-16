@@ -10,39 +10,27 @@ namespace Domain.Entities
     public class Ingredient : BaseEntity
     {
         /// <summary>
-        /// The identifier of the restaurant this ingredient belongs to.
-        /// </summary>
-        public Guid RestaurantId { get; private init; }
-
-        /// <summary>
         /// The name of the ingredient.
         /// </summary>
         public string Name { get; private set; }
 
-        /// <summary>
-        /// The restaurant this ingredient belongs to.
-        /// </summary>
-        public Restaurant Restaurant { get; private init; } = null!;
-
         [JsonConstructor]
-        private Ingredient(Guid restaurantId, string name)
+        private Ingredient(string name)
         {
             Id = Guid.Empty;
-            RestaurantId = restaurantId;
             Name = name;
         }
 
         /// <summary>
         /// Creates a new <see cref="Ingredient"/> instance.
         /// </summary>
-        /// <param name="restaurantId">The identifier of the restaurant this ingredient belongs to.</param>
         /// <param name="name">Must not be null or empty.</param>
         /// <returns>A new <see cref="Ingredient"/> instance.</returns>
-        internal static Ingredient Create(Guid restaurantId, string name)
+        public static Ingredient Create(string name)
         {
             ValidationHelper.CheckNotNullOrEmpty(name, nameof(name));
 
-            return new(restaurantId, name);
+            return new(name);
         }
 
         /// <summary>

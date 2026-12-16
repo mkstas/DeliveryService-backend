@@ -19,7 +19,8 @@ namespace Infrastructure.Persistence.Repositories
             Guid? categoryId = null,
             decimal? minPrice = null,
             decimal? maxPrice = null,
-            IReadOnlyCollection<Guid>? restaurantIds = null)
+            IReadOnlyCollection<Guid>? restaurantIds = null,
+            IReadOnlyCollection<Guid>? ingredientIds = null)
         {
             var query = context.Dishes
                 .Include(d => d.Restaurant)
@@ -58,6 +59,11 @@ namespace Infrastructure.Persistence.Repositories
             {
                 var pattern = search.Trim().ToLower();
                 query = query.Where(d => d.Name.ToLower().Contains(pattern));
+            }
+
+            if (ingredientIds is { Count: > 0 })
+            {
+                query = query.Where(d => d.Ingredients.Count(di => ingredientIds.Contains(di.IngredientId)) == ingredientIds.Count);
             }
 
             return await query.ToListAsync();

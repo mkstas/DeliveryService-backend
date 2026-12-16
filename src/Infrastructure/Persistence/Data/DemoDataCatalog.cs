@@ -6,7 +6,6 @@ namespace Infrastructure.Persistence.Data
     {
         public const string UserEmailPrefix = "demo.user";
         public const string UserPassword = "Demo1234!";
-        public const int IngredientsPerRestaurant = 12;
         public const int IngredientsPerDish = 4;
         public const int SpecificationsPerDish = 2;
 
@@ -144,16 +143,6 @@ namespace Infrastructure.Persistence.Data
             };
 
         public static string GetUserEmail(int index) => $"{UserEmailPrefix}{index + 1:00}@delivery.test";
-
-        public static IEnumerable<string> GetIngredientNames(int restaurantIndex)
-        {
-            var offset = (restaurantIndex * 2) % IngredientNames.Count;
-
-            for (var i = 0; i < IngredientsPerRestaurant; i++)
-            {
-                yield return IngredientNames[(offset + i) % IngredientNames.Count];
-            }
-        }
     }
 
     internal sealed record DemoDish(string Name, decimal Price, string Description, int CategoryIndex);

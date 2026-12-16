@@ -28,6 +28,11 @@ namespace Infrastructure.AuthService
             var jwtOptions = configuration.GetSection(nameof(JwtOptions)).Get<JwtOptions>()
                 ?? throw new InvalidOperationException($"{nameof(JwtOptions)} not configured.");
 
+            if (Encoding.UTF8.GetByteCount(jwtOptions.SecretKey) < 32)
+            {
+                throw new InvalidOperationException($"{nameof(JwtOptions)}:{nameof(JwtOptions.SecretKey)} must be at least 32 bytes for HS256.");
+            }
+
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {

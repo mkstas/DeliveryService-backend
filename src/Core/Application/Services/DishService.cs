@@ -57,13 +57,15 @@ namespace Application.Services
             }
 
             var restaurantIds = filter.RestaurantIds?.Where(id => id != Guid.Empty).Distinct().ToList();
+            var ingredientIds = filter.IngredientIds?.Where(id => id != Guid.Empty).Distinct().ToList();
 
             var filteredDishes = await dishRepository.GetDishesAsync(
                 filter.Search,
                 categoryId: filter.CategoryId,
                 minPrice: filter.MinPrice,
                 maxPrice: filter.MaxPrice,
-                restaurantIds: restaurantIds);
+                restaurantIds: restaurantIds,
+                ingredientIds: ingredientIds);
 
             return [.. filteredDishes.Select(MapToDishResponse)];
         }
@@ -280,12 +282,8 @@ namespace Application.Services
 
         private async Task AddIngredientToDishAsync(Dish dish, AddDishIngredientRequest request)
         {
-            var ingredient = await ingredientRepository.GetByIdAsync(request.IngredientId)
+            var ingredient = await ingredientRepository.GetIngredientByIdAsync(request.IngredientId)
                 ?? throw new NotFoundException<Ingredient>(request.IngredientId);
-
-            // The ingredient must belong to the restaurant that owns the dish.
-            if (ingredient.RestaurantId != dish.RestaurantId)
-                throw new NotFoundException<Ingredient>(request.IngredientId);
 
             if (dish.Ingredients.Any(di => di.IngredientId == ingredient.Id))
                 throw new ConflictException<DishIngredient>(ingredient.Name);

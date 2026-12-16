@@ -22,6 +22,7 @@ namespace Application
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IRestaurantService, RestaurantService>();
             services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<IIngredientService, IngredientService>();
             services.AddScoped<ISpecificationService, SpecificationService>();
             services.AddScoped<IDishService, DishService>();
             services.AddScoped<IDishSpecificationService, DishSpecificationService>();
