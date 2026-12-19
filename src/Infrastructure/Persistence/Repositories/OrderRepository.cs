@@ -1,4 +1,4 @@
-using Domain.Abstractions.Repositories;
+﻿using Domain.Abstractions.Repositories;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,14 +16,29 @@ namespace Infrastructure.Persistence.Repositories
         {
             return await context.Orders
                 .Include(o => o.User)
+                .OrderByDescending(o => o.CreatedAt)
+                .ToListAsync();
+        }
+
+        public async Task<List<Order>> GetOrdersWithDetailsAsync()
+        {
+            return await OrdersWithDetails()
+                .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
         }
 
         public async Task<List<Order>> GetOrdersByUserAsync(Guid userId)
         {
-            return await context.Orders
-                .Include(o => o.User)
+            return await OrdersWithDetails()
                 .Where(o => o.UserId == userId)
+                .OrderByDescending(o => o.CreatedAt)
+                .ToListAsync();
+        }
+
+        public async Task<List<Order>> GetOrdersByRestaurantAsync(Guid restaurantId)
+        {
+            return await OrdersWithDetails()
+                .Where(o => o.RestaurantParts.Any(p => p.RestaurantId == restaurantId))
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
         }
@@ -32,6 +47,12 @@ namespace Infrastructure.Persistence.Repositories
         {
             return await context.Orders
                 .Include(o => o.User)
+                .FirstOrDefaultAsync(o => o.Id == orderId);
+        }
+
+        public async Task<Order?> GetOrderByIdWithDetailsAsync(Guid orderId)
+        {
+            return await OrdersWithDetails()
                 .FirstOrDefaultAsync(o => o.Id == orderId);
         }
 
@@ -44,6 +65,19 @@ namespace Infrastructure.Persistence.Repositories
         {
             context.Orders.Remove(order);
             await context.SaveChangesAsync();
+        }
+
+        private IQueryable<Order> OrdersWithDetails()
+        {
+            return context.Orders
+                .Include(o => o.User)
+                .Include(o => o.RestaurantParts)
+                    .ThenInclude(p => p.Restaurant)
+                        .ThenInclude(r => r.Addresses)
+                .Include(o => o.RestaurantParts)
+                    .ThenInclude(p => p.RestaurantAddress)
+                .Include(o => o.RestaurantParts)
+                    .ThenInclude(p => p.Items);
         }
     }
 }

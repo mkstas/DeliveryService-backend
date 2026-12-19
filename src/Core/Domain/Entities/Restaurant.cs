@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Domain.Abstractions;
 using Domain.Helpers;
 
@@ -41,9 +41,6 @@ namespace Domain.Entities
         /// <summary>
         /// Creates a new <see cref="Restaurant"/> instance.
         /// </summary>
-        /// <param name="name">Must not be null or empty.</param>
-        /// <param name="imageUrl">The image URL, if any.</param>
-        /// <returns>A new <see cref="Restaurant"/> instance.</returns>
         public static Restaurant Create(string name, string? imageUrl = null)
         {
             ValidationHelper.CheckNotNullOrEmpty(name, nameof(name));
@@ -54,7 +51,6 @@ namespace Domain.Entities
         /// <summary>
         /// Changes the name of the restaurant.
         /// </summary>
-        /// <param name="newName">The new name to assign to the restaurant.</param>
         public void ChangeName(string newName)
         {
             ValidationHelper.CheckNotNullOrEmpty(newName, nameof(newName));
@@ -66,7 +62,6 @@ namespace Domain.Entities
         /// <summary>
         /// Changes the image URL of the restaurant.
         /// </summary>
-        /// <param name="newImageUrl">The new image URL, or <c>null</c> to remove it.</param>
         public void ChangeImageUrl(string? newImageUrl)
         {
             ImageUrl = newImageUrl;
@@ -76,7 +71,6 @@ namespace Domain.Entities
         /// <summary>
         /// Adds a user to the restaurant.
         /// </summary>
-        /// <param name="user">The user to add.</param>
         public void AddUser(User user)
         {
             _users.Add(user);
@@ -87,7 +81,6 @@ namespace Domain.Entities
         /// <summary>
         /// Removes a user from the restaurant.
         /// </summary>
-        /// <param name="user">The user to remove.</param>
         public void RemoveUser(User user)
         {
             _users.Remove(user);
@@ -98,10 +91,9 @@ namespace Domain.Entities
         /// <summary>
         /// Adds an address to the restaurant.
         /// </summary>
-        /// <param name="address">Must not be null or empty.</param>
-        public void AddAddress(string address)
+        public void AddAddress(string address, double latitude, double longitude)
         {
-            var restaurantAddress = RestaurantAddress.Create(Id, address);
+            var restaurantAddress = RestaurantAddress.Create(Id, address, latitude, longitude);
             _addresses.Add(restaurantAddress);
             UpdatedAt = DateTime.UtcNow;
         }
@@ -109,7 +101,6 @@ namespace Domain.Entities
         /// <summary>
         /// Removes an address from the restaurant.
         /// </summary>
-        /// <param name="address">The address to remove.</param>
         public void RemoveAddress(RestaurantAddress address)
         {
             _addresses.Remove(address);

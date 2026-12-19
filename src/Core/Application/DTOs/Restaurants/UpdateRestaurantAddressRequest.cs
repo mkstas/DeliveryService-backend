@@ -1,12 +1,17 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Restaurants
 {
     /// <summary>
     /// Represents the data required to update a restaurant address.
     /// </summary>
-    /// <param name="Address">The new address text.</param>
     public record UpdateRestaurantAddressRequest(
         [Required(ErrorMessage = "Address is required.")]
-        string Address);
+        string Address,
+
+        [Range(-90, 90)]
+        double Latitude,
+
+        [Range(-180, 180)]
+        double Longitude);
 }

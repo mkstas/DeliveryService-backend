@@ -1,4 +1,4 @@
-using Application.Abstractions.Cache;
+﻿using Application.Abstractions.Cache;
 using Application.Abstractions.Services;
 using Application.Abstractions.Storage;
 using Application.DTOs.Restaurants;
@@ -19,14 +19,12 @@ namespace Application.Services
         ICacheService cacheService,
         IStorageService storageService) : IRestaurantService
     {
-        /// <inheritdoc />
         public async Task CreateRestaurantAsync(CreateRestaurantRequest request)
         {
             await restaurantRepository.CreateRestaurantAsync(Restaurant.Create(request.Name, request.ImageUrl));
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task<IReadOnlyList<RestaurantResponse>> GetRestaurantsAsync(string? search = null)
         {
             if (string.IsNullOrWhiteSpace(search))
@@ -50,7 +48,6 @@ namespace Application.Services
             return [.. filteredRestaurants.Select(MapToRestaurantResponse)];
         }
 
-        /// <inheritdoc />
         public async Task<RestaurantResponse> GetRestaurantByIdAsync(Guid restaurantId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -59,7 +56,6 @@ namespace Application.Services
             return MapToRestaurantResponse(restaurant);
         }
 
-        /// <inheritdoc />
         public async Task<RestaurantResponse> GetUserRestaurantAsync(Guid userId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -68,7 +64,6 @@ namespace Application.Services
             return MapToRestaurantResponse(restaurant);
         }
 
-        /// <inheritdoc />
         public async Task UpdateUserRestaurantAsync(Guid userId, UpdateRestaurantRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -80,19 +75,17 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task AddUserRestaurantAddressAsync(Guid userId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
                 ?? throw new NotFoundException<Restaurant>(userId);
 
-            restaurant.AddAddress(request.Address);
+            restaurant.AddAddress(request.Address, request.Latitude, request.Longitude);
 
             await restaurantRepository.UpdateRestaurantAsync(restaurant);
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task UpdateUserRestaurantAddressAsync(Guid userId, Guid addressId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -102,12 +95,12 @@ namespace Application.Services
                 ?? throw new NotFoundException<RestaurantAddress>(addressId);
 
             address.ChangeAddress(request.Address);
+            address.ChangeCoordinates(request.Latitude, request.Longitude);
 
             await restaurantRepository.UpdateRestaurantAsync(restaurant);
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task RemoveUserRestaurantAddressAsync(Guid userId, Guid addressId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -122,7 +115,6 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task UpdateRestaurantAsync(Guid restaurantId, UpdateRestaurantRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -135,7 +127,6 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task AddRestaurantUserAsync(Guid restaurantId, AddRestaurantUserRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -162,7 +153,6 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Users.All);
         }
 
-        /// <inheritdoc />
         public async Task RemoveRestaurantUserAsync(Guid restaurantId, Guid userId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -190,19 +180,17 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Users.All);
         }
 
-        /// <inheritdoc />
         public async Task AddRestaurantAddressAsync(Guid restaurantId, AddRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
                 ?? throw new NotFoundException<Restaurant>(restaurantId);
 
-            restaurant.AddAddress(request.Address);
+            restaurant.AddAddress(request.Address, request.Latitude, request.Longitude);
 
             await restaurantRepository.UpdateRestaurantAsync(restaurant);
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task RemoveRestaurantAddressAsync(Guid restaurantId, Guid addressId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -217,7 +205,6 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
-        /// <inheritdoc />
         public async Task UpdateRestaurantAddressAsync(Guid restaurantId, Guid addressId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -227,6 +214,7 @@ namespace Application.Services
                 ?? throw new NotFoundException<RestaurantAddress>(addressId);
 
             address.ChangeAddress(request.Address);
+            address.ChangeCoordinates(request.Latitude, request.Longitude);
 
             await restaurantRepository.UpdateRestaurantAsync(restaurant);
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
@@ -238,11 +226,10 @@ namespace Application.Services
                 restaurant.Id,
                 restaurant.Name,
                 restaurant.ImageUrl,
-                [.. restaurant.Addresses.Select(a => new RestaurantAddressResponse(a.Id, a.Address))],
+                [.. restaurant.Addresses.Select(a => new RestaurantAddressResponse(a.Id, a.Address, a.Latitude, a.Longitude))],
                 [.. restaurant.Users.Select(u => new RestaurantUserResponse(u.Id, u.EmailAddress, u.Name, u.ImageUrl))]);
         }
 
-        /// <inheritdoc />
         public async Task<string> UploadRestaurantImageAsync(Guid restaurantId, Stream stream, string contentType, string extension)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -267,13 +254,11 @@ namespace Application.Services
             return newImageName;
         }
 
-        /// <inheritdoc />
         public async Task<(Stream Stream, string ContentType)> GetRestaurantImageAsync(string imageName)
         {
             return await storageService.DownloadFileAsync(imageName);
         }
 
-        /// <inheritdoc />
         public async Task RemoveRestaurantImageAsync(Guid restaurantId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)

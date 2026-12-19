@@ -1,4 +1,4 @@
-using Application.Common;
+﻿using Application.Common;
 using Domain.Abstractions.Permissions;
 using Domain.Entities;
 using Infrastructure.Persistence.Data;
@@ -10,14 +10,24 @@ namespace Infrastructure.Persistence
     {
         public static async Task SeedAsync(PersistenceDbContext context)
         {
-            if (await context.Restaurants.AnyAsync()
+            var roleNames = new[] { RoleNames.Client, RoleNames.Manager };
+            var hasDemoData = await context.Restaurants.AnyAsync()
                 || await context.Categories.AnyAsync()
                 || await context.Specifications.AnyAsync()
-                || await context.Users.AnyAsync(u => u.EmailAddress.StartsWith(DemoDataCatalog.UserEmailPrefix)))
+                || await context.Users.AnyAsync(u => u.EmailAddress.StartsWith(DemoDataCatalog.UserEmailPrefix));
+
+            if (!hasDemoData)
             {
+                await SeedFullDemoDataAsync(context, roleNames);
                 return;
             }
 
+            await SeedMissingRestaurantAddressesAsync(context);
+        }
+
+        private static async Task SeedFullDemoDataAsync(PersistenceDbContext context, string[] roleNames)
+        {
+            roleNames = roleNames.ToArray();
             var clientRole = await context.Roles.FirstAsync(r => r.Name == RoleNames.Client);
             var managerRole = await context.Roles.FirstAsync(r => r.Name == RoleNames.Manager);
             var passwordHash = PasswordHasher.Generate(DemoDataCatalog.UserPassword);
@@ -92,6 +102,43 @@ namespace Infrastructure.Persistence
             }
 
             context.Dishes.AddRange(dishes);
+            await context.SaveChangesAsync();
+
+            await SeedMissingRestaurantAddressesAsync(context);
+        }
+
+        private static async Task SeedMissingRestaurantAddressesAsync(PersistenceDbContext context)
+        {
+            var restaurants = await context.Restaurants
+                .AsNoTracking()
+                .Include(r => r.Addresses)
+                .OrderBy(r => r.CreatedAt)
+                .ToListAsync();
+
+            if (restaurants.Count == 0) return;
+
+            var addresses = DemoRestaurantAddresses.All;
+            var addressesToAdd = new List<RestaurantAddress>();
+
+            for (var i = 0; i < restaurants.Count; i++)
+            {
+                var restaurant = restaurants[i];
+                if (restaurant.Addresses.Count > 0) continue;
+
+                for (var offset = 0; offset < 2; offset++)
+                {
+                    var address = addresses[(i * 2 + offset) % addresses.Count];
+                    addressesToAdd.Add(RestaurantAddress.Create(
+                        restaurant.Id,
+                        address.Address,
+                        address.Latitude,
+                        address.Longitude));
+                }
+            }
+
+            if (addressesToAdd.Count == 0) return;
+
+            context.RestaurantAddresses.AddRange(addressesToAdd);
             await context.SaveChangesAsync();
         }
     }

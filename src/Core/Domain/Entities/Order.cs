@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Domain.Abstractions;
 using Domain.Helpers;
 
@@ -34,6 +34,9 @@ namespace Domain.Entities
         /// </summary>
         public string Address { get; private set; }
 
+        public double? DeliveryLatitude { get; private set; }
+        public double? DeliveryLongitude { get; private set; }
+
         /// <summary>
         /// The total cost of the order.
         /// </summary>
@@ -55,17 +58,26 @@ namespace Domain.Entities
         /// </summary>
         public string? CardNumber { get; private set; }
 
+        public string? RouteSummaryJson { get; private set; }
+        public decimal? TotalDistanceKm { get; private set; }
+        public int? EstimatedDeliveryMinutes { get; private set; }
+
         /// <summary>
         /// The user who placed the order.
         /// </summary>
         public User User { get; private init; } = null!;
 
+        private readonly List<OrderRestaurantPart> _restaurantParts = [];
+        public IReadOnlyList<OrderRestaurantPart> RestaurantParts => _restaurantParts.AsReadOnly();
+
         [JsonConstructor]
-        private Order(Guid userId, string status, string address, decimal cost, string? details, string? comment, string? cardNumber)
+        private Order(Guid userId, string status, string address, double? deliveryLatitude, double? deliveryLongitude, decimal cost, string? details, string? comment, string? cardNumber)
         {
             UserId = userId;
             Status = status;
             Address = address;
+            DeliveryLatitude = deliveryLatitude;
+            DeliveryLongitude = deliveryLongitude;
             Cost = cost;
             Details = details;
             Comment = comment;
@@ -75,30 +87,21 @@ namespace Domain.Entities
         /// <summary>
         /// Creates a new <see cref="Order"/> instance.
         /// </summary>
-        /// <param name="userId">The identifier of the user who placed the order.</param>
-        /// <param name="status">The status of the order. Must not be null or empty.</param>
-        /// <param name="address">The delivery address of the order. Must not be null or empty.</param>
-        /// <param name="cost">The total cost of the order. Must not be negative.</param>
-        /// <param name="details">The additional order details, if any.</param>
-        /// <param name="comment">The comment left by the user, if any.</param>
-        /// <param name="cardNumber">The card number used to pay for the order, if any. Only the last four digits are kept.</param>
-        /// <returns>A new <see cref="Order"/> instance.</returns>
-        public static Order Create(Guid userId, string status, string address, decimal cost, string? details = null, string? comment = null, string? cardNumber = null)
+        public static Order Create(Guid userId, string status, string address, double? deliveryLatitude, double? deliveryLongitude, decimal cost, string? details = null, string? comment = null, string? cardNumber = null)
         {
             ValidationHelper.CheckNotNullOrEmpty(status, nameof(status));
             ValidationHelper.CheckNotNullOrEmpty(address, nameof(address));
             ArgumentOutOfRangeException.ThrowIfNegative(cost);
+            ValidateCoordinates(deliveryLatitude, deliveryLongitude);
 
             var maskedCardNumber = cardNumber is null ? null : MaskCardNumber(cardNumber);
 
-            return new(userId, status, address, cost, details, comment, maskedCardNumber);
+            return new(userId, status, address, deliveryLatitude, deliveryLongitude, cost, details, comment, maskedCardNumber);
         }
 
         /// <summary>
         /// Masks the specified card number, keeping only the last four digits.
         /// </summary>
-        /// <param name="cardNumber">The card number to mask. Must consist of exactly <see cref="CARD_NUMBER_DIGITS"/> digits.</param>
-        /// <returns>The masked card number, for example <c>**** **** **** 1111</c>.</returns>
         public static string MaskCardNumber(string cardNumber)
         {
             ValidationHelper.CheckNotNullOrEmpty(cardNumber, nameof(cardNumber));
@@ -113,10 +116,6 @@ namespace Domain.Entities
             return $"{CARD_NUMBER_MASK_PREFIX}{digits[^4..]}";
         }
 
-        /// <summary>
-        /// Changes the status of the order.
-        /// </summary>
-        /// <param name="newStatus">The new status to assign. Must not be null or empty.</param>
         public void ChangeStatus(string newStatus)
         {
             ValidationHelper.CheckNotNullOrEmpty(newStatus, nameof(newStatus));
@@ -125,10 +124,6 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Changes the delivery address of the order.
-        /// </summary>
-        /// <param name="newAddress">The new delivery address to assign. Must not be null or empty.</param>
         public void ChangeAddress(string newAddress)
         {
             ValidationHelper.CheckNotNullOrEmpty(newAddress, nameof(newAddress));
@@ -137,10 +132,14 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Changes the total cost of the order.
-        /// </summary>
-        /// <param name="newCost">The new cost to assign. Must not be negative.</param>
+        public void ChangeDeliveryCoordinates(double? latitude, double? longitude)
+        {
+            ValidateCoordinates(latitude, longitude);
+            DeliveryLatitude = latitude;
+            DeliveryLongitude = longitude;
+            UpdatedAt = DateTime.UtcNow;
+        }
+
         public void ChangeCost(decimal newCost)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(newCost);
@@ -149,34 +148,46 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Changes the additional order details.
-        /// </summary>
-        /// <param name="newDetails">The new details, or <c>null</c> to remove them.</param>
         public void ChangeDetails(string? newDetails)
         {
             Details = newDetails;
             UpdatedAt = DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Changes the comment left by the user.
-        /// </summary>
-        /// <param name="newComment">The new comment, or <c>null</c> to remove it.</param>
         public void ChangeComment(string? newComment)
         {
             Comment = newComment;
             UpdatedAt = DateTime.UtcNow;
         }
 
-        /// <summary>
-        /// Changes the card number used to pay for the order.
-        /// </summary>
-        /// <param name="newCardNumber">The new card number, or <c>null</c> to remove it. Only the last four digits are kept.</param>
         public void ChangeCardNumber(string? newCardNumber)
         {
             CardNumber = newCardNumber is null ? null : MaskCardNumber(newCardNumber);
             UpdatedAt = DateTime.UtcNow;
+        }
+
+        public void SetRoute(string? routeSummaryJson, decimal? totalDistanceKm, int? estimatedDeliveryMinutes)
+        {
+            RouteSummaryJson = routeSummaryJson;
+            TotalDistanceKm = totalDistanceKm;
+            EstimatedDeliveryMinutes = estimatedDeliveryMinutes;
+            UpdatedAt = DateTime.UtcNow;
+        }
+
+        public void AddRestaurantPart(OrderRestaurantPart part)
+        {
+            _restaurantParts.Add(part);
+            UpdatedAt = DateTime.UtcNow;
+        }
+
+        private static void ValidateCoordinates(double? latitude, double? longitude)
+        {
+            if (latitude is null && longitude is null) return;
+            if (latitude is null || longitude is null) throw new ArgumentException("Delivery coordinates must be provided together.");
+            if (double.IsNaN(latitude.Value) || double.IsInfinity(latitude.Value) || latitude.Value < -90 || latitude.Value > 90)
+                throw new ArgumentOutOfRangeException(nameof(latitude));
+            if (double.IsNaN(longitude.Value) || double.IsInfinity(longitude.Value) || longitude.Value < -180 || longitude.Value > 180)
+                throw new ArgumentOutOfRangeException(nameof(longitude));
         }
     }
 }

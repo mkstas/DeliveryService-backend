@@ -1,4 +1,5 @@
-﻿using Application.Common;
+﻿using Application.Abstractions.Cache;
+using Application.Common;
 using Domain.Abstractions.Permissions;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -6,16 +7,8 @@ using Microsoft.Extensions.Configuration;
 
 namespace Infrastructure.Persistence
 {
-    /// <summary>
-    /// Persistence database seeder.
-    /// </summary>
     internal static class PersistenceSeeder
     {
-        /// <summary>
-        /// Seeds the database.
-        /// </summary>
-        /// <param name="context">The database context to seed.</param>
-        /// <param name="configuration">The application configuration.</param>
         public static async Task SeedAsync(PersistenceDbContext context, IConfiguration configuration)
         {
             var existingPermissions = await context.Permissions.ToListAsync();
