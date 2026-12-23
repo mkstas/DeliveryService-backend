@@ -1,4 +1,4 @@
-﻿using Application.Abstractions.Services;
+using Application.Abstractions.Services;
 using Application.Common;
 using Application.DTOs.Common;
 using Application.DTOs.Roles;
@@ -43,6 +43,11 @@ namespace Presentation.Controllers
             return Ok(roles);
         }
 
+        /// <summary>
+        /// Gets roles page async.
+        /// </summary>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<role response>>.</returns>
         [HttpGet("page")]
         [HasPermission(Permissions.Roles.Read)]
         public async Task<ActionResult<PagedResponse<RoleResponse>>> GetRolesPageAsync([FromQuery] PaginationQuery pagination)

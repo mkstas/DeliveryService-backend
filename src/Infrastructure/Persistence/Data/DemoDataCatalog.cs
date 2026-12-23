@@ -2,13 +2,34 @@ using System.Collections.Generic;
 
 namespace Infrastructure.Persistence.Data
 {
+    /// <summary>
+    /// Provides deterministic demo data used by database seeding.
+    /// </summary>
     internal static class DemoDataCatalog
     {
+        /// <summary>
+        /// The email prefix for generated demo users.
+        /// </summary>
         public const string UserEmailPrefix = "demo.user";
+
+        /// <summary>
+        /// The default password for generated demo users.
+        /// </summary>
         public const string UserPassword = "Demo1234!";
+
+        /// <summary>
+        /// The number of ingredients assigned to each demo dish.
+        /// </summary>
         public const int IngredientsPerDish = 4;
+
+        /// <summary>
+        /// The number of specifications assigned to each demo dish.
+        /// </summary>
         public const int SpecificationsPerDish = 2;
 
+        /// <summary>
+        /// Gets the user names.
+        /// </summary>
         public static IReadOnlyList<string> UserNames { get; } =
         [
             "Иван Иванов",
@@ -25,6 +46,9 @@ namespace Infrastructure.Persistence.Data
             "Ирина Козлова"
         ];
 
+        /// <summary>
+        /// Gets the restaurant names.
+        /// </summary>
         public static IReadOnlyList<string> RestaurantNames { get; } =
         [
             "Русская кухня",
@@ -41,6 +65,9 @@ namespace Infrastructure.Persistence.Data
             "Домашняя столовая"
         ];
 
+        /// <summary>
+        /// Gets the category names.
+        /// </summary>
         public static IReadOnlyList<string> CategoryNames { get; } =
         [
             "Завтраки",
@@ -57,6 +84,9 @@ namespace Infrastructure.Persistence.Data
             "Рыбные блюда"
         ];
 
+        /// <summary>
+        /// Gets the specification names.
+        /// </summary>
         public static IReadOnlyList<string> SpecificationNames { get; } =
         [
             "Вес",
@@ -73,6 +103,9 @@ namespace Infrastructure.Persistence.Data
             "Состав"
         ];
 
+        /// <summary>
+        /// Gets the ingredient names.
+        /// </summary>
         public static IReadOnlyList<string> IngredientNames { get; } =
         [
             "Мука",
@@ -109,6 +142,9 @@ namespace Infrastructure.Persistence.Data
             "Хлеб"
         ];
 
+        /// <summary>
+        /// Gets the dishes.
+        /// </summary>
         public static IReadOnlyList<DemoDish> Dishes { get; } =
         [
             new("Сырники со сметаной", 390m, "Нежные сырники из творога со сметаной и ягодным соусом", 0),
@@ -125,6 +161,9 @@ namespace Infrastructure.Persistence.Data
             new("Лосось на сковороде", 1150m, "Филе лосося с хрустящей корочкой и лимоном", 11)
         ];
 
+        /// <summary>
+        /// Gets the available specification values by specification name.
+        /// </summary>
         public static IReadOnlyDictionary<string, IReadOnlyList<string>> SpecificationValues { get; } =
             new Dictionary<string, IReadOnlyList<string>>
             {
@@ -142,8 +181,20 @@ namespace Infrastructure.Persistence.Data
                 ["Состав"] = ["Основной ингредиент", "С соусом", "С зеленью", "С овощами"]
             };
 
+        /// <summary>
+        /// Gets user email.
+        /// </summary>
+        /// <param name="index">The index.</param>
+        /// <returns>The string.</returns>
         public static string GetUserEmail(int index) => $"{UserEmailPrefix}{index + 1:00}@delivery.test";
     }
 
+    /// <summary>
+    /// Represents demo dish.
+    /// </summary>
+    /// <param name="Name">The name.</param>
+    /// <param name="Price">The price.</param>
+    /// <param name="Description">The description.</param>
+    /// <param name="CategoryIndex">The category index.</param>
     internal sealed record DemoDish(string Name, decimal Price, string Description, int CategoryIndex);
 }

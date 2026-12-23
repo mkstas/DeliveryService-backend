@@ -7,11 +7,20 @@ using Domain.Exceptions;
 
 namespace Application.Services
 {
+    /// <summary>
+    /// Provides cart item operations.
+    /// </summary>
     internal class CartItemService(
         ICartItemRepository cartItemRepository,
         IDishRepository dishRepository,
         ICacheService cacheService) : ICartItemService
     {
+        /// <summary>
+        /// Creates cart item async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task CreateCartItemAsync(Guid userId, CreateCartItemRequest request)
         {
             _ = await dishRepository.GetDishByIdAsync(request.DishId)
@@ -21,6 +30,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.CartItems.ByUser(userId));
         }
 
+        /// <summary>
+        /// Gets cart items async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>A task containing the i read only list<cart item response>.</returns>
         public async Task<IReadOnlyList<CartItemResponse>> GetCartItemsAsync(Guid userId)
         {
             var cacheKey = CacheKeys.CartItems.ByUser(userId);
@@ -38,6 +52,12 @@ namespace Application.Services
             return response;
         }
 
+        /// <summary>
+        /// Gets cart item by id async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="cartItemId">The cart item id.</param>
+        /// <returns>A task containing the cart item response.</returns>
         public async Task<CartItemResponse> GetCartItemByIdAsync(Guid userId, Guid cartItemId)
         {
             var cartItem = await cartItemRepository.GetCartItemByIdAsync(userId, cartItemId)
@@ -46,6 +66,13 @@ namespace Application.Services
             return MapToResponse(cartItem);
         }
 
+        /// <summary>
+        /// Updates cart item async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="cartItemId">The cart item id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateCartItemAsync(Guid userId, Guid cartItemId, UpdateCartItemRequest request)
         {
             var cartItem = await cartItemRepository.GetCartItemByIdAsync(userId, cartItemId)
@@ -57,6 +84,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.CartItems.ByUser(userId));
         }
 
+        /// <summary>
+        /// Removes cart item async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="cartItemId">The cart item id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveCartItemAsync(Guid userId, Guid cartItemId)
         {
             var cartItem = await cartItemRepository.GetCartItemByIdAsync(userId, cartItemId)
@@ -66,6 +99,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.CartItems.ByUser(userId));
         }
 
+        /// <summary>
+        /// Maps to response.
+        /// </summary>
+        /// <param name="cartItem">The cart item.</param>
+        /// <returns>The cart item response.</returns>
         private static CartItemResponse MapToResponse(CartItem cartItem)
         {
             return new CartItemResponse(

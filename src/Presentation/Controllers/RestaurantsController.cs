@@ -45,6 +45,12 @@ namespace Presentation.Controllers
             return Ok(restaurants);
         }
 
+        /// <summary>
+        /// Gets restaurants page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<restaurant response>>.</returns>
         [HttpGet("page")]
         public async Task<ActionResult<PagedResponse<RestaurantResponse>>> GetRestaurantsPageAsync(
             [FromQuery] string? search,

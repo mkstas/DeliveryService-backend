@@ -1,4 +1,4 @@
-﻿using Application.Abstractions.Services;
+using Application.Abstractions.Services;
 using Application.Common;
 using Application.DTOs.Common;
 using Application.DTOs.Orders;
@@ -17,6 +17,11 @@ namespace Presentation.Controllers
     [Route("[controller]")]
     public class OrdersController(IOrderService orderService, IRestaurantService restaurantService) : ControllerBase
     {
+        /// <summary>
+        /// Creates order async.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPost]
         [HasPermission(Permissions.Orders.Create)]
         public async Task<ActionResult> CreateOrderAsync([FromBody] CreateOrderRequest request)
@@ -25,6 +30,10 @@ namespace Presentation.Controllers
             return Created();
         }
 
+        /// <summary>
+        /// Gets orders async.
+        /// </summary>
+        /// <returns>A task containing the action result<i read only list<order response>>.</returns>
         [HttpGet]
         [HasPermission(Permissions.Orders.Read)]
         public async Task<ActionResult<IReadOnlyList<OrderResponse>>> GetOrdersAsync()
@@ -32,6 +41,11 @@ namespace Presentation.Controllers
             return Ok(await orderService.GetOrdersAsync());
         }
 
+        /// <summary>
+        /// Gets orders page async.
+        /// </summary>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<order response>>.</returns>
         [HttpGet("page")]
         [HasPermission(Permissions.Orders.Read)]
         public async Task<ActionResult<PagedResponse<OrderResponse>>> GetOrdersPageAsync([FromQuery] PaginationQuery pagination)
@@ -40,6 +54,10 @@ namespace Presentation.Controllers
             return Ok(orders.ToPaged(pagination));
         }
 
+        /// <summary>
+        /// Gets my orders async.
+        /// </summary>
+        /// <returns>A task containing the action result<i read only list<order response>>.</returns>
         [HttpGet("client")]
         [Authorize]
         public async Task<ActionResult<IReadOnlyList<OrderResponse>>> GetMyOrdersAsync()
@@ -47,6 +65,10 @@ namespace Presentation.Controllers
             return Ok(await orderService.GetOrdersByUserAsync(User.GetCurrentId()));
         }
 
+        /// <summary>
+        /// Gets my restaurant orders async.
+        /// </summary>
+        /// <returns>A task containing the action result<i read only list<order response>>.</returns>
         [HttpGet("me")]
         [HasPermission(Permissions.Orders.Read)]
         public async Task<ActionResult<IReadOnlyList<OrderResponse>>> GetMyRestaurantOrdersAsync()
@@ -55,6 +77,11 @@ namespace Presentation.Controllers
             return Ok(await orderService.GetOrdersByRestaurantAsync(User.GetCurrentId(), restaurant.Id));
         }
 
+        /// <summary>
+        /// Gets my restaurant orders page async.
+        /// </summary>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<order response>>.</returns>
         [HttpGet("me/page")]
         [HasPermission(Permissions.Orders.Read)]
         public async Task<ActionResult<PagedResponse<OrderResponse>>> GetMyRestaurantOrdersPageAsync([FromQuery] PaginationQuery pagination)
@@ -64,6 +91,11 @@ namespace Presentation.Controllers
             return Ok(orders.ToPaged(pagination));
         }
 
+        /// <summary>
+        /// Gets order by id.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <returns>A task containing the action result<order response>.</returns>
         [HttpGet("{orderId:guid}")]
         [HasPermission(Permissions.Orders.Read)]
         public async Task<ActionResult<OrderResponse>> GetOrderById([FromRoute] Guid orderId)
@@ -71,6 +103,13 @@ namespace Presentation.Controllers
             return Ok(await orderService.GetOrderByIdAsync(orderId));
         }
 
+        /// <summary>
+        /// Updates order part status async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="partId">The part id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPatch("{orderId:guid}/parts/{partId:guid}/status")]
         [HasPermission(Permissions.Orders.UpdateStatus)]
         public async Task<ActionResult> UpdateOrderPartStatusAsync(
@@ -82,6 +121,13 @@ namespace Presentation.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Assigns order part address async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="partId">The part id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPatch("{orderId:guid}/parts/{partId:guid}/address")]
         [HasPermission(Permissions.Orders.UpdateStatus)]
         public async Task<ActionResult> AssignOrderPartAddressAsync(
@@ -93,6 +139,12 @@ namespace Presentation.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Updates order status async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPatch("{orderId:guid}/status")]
         [HasPermission(Permissions.Orders.Update)]
         public async Task<ActionResult> UpdateOrderStatusAsync(
@@ -103,6 +155,12 @@ namespace Presentation.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Updates order async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPut("{orderId:guid}")]
         [HasPermission(Permissions.Orders.Update)]
         public async Task<ActionResult> UpdateOrderAsync(
@@ -113,6 +171,11 @@ namespace Presentation.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Removes order async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpDelete("{orderId:guid}")]
         [HasPermission(Permissions.Orders.Delete)]
         public async Task<ActionResult> RemoveOrderAsync([FromRoute] Guid orderId)

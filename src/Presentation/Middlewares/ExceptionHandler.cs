@@ -11,6 +11,12 @@ namespace Presentation.Middlewares
     /// <param name="next">The next middleware in the request pipeline.</param>
     public class ExceptionHandler(RequestDelegate next)
     {
+        /// <summary>
+        /// Determines whether generic exception.
+        /// </summary>
+        /// <param name="ex">The ex.</param>
+        /// <param name="definition">The definition.</param>
+        /// <returns>A value indicating whether the condition is met.</returns>
         private static bool IsGenericException(Exception ex, Type definition)
         {
             return ex.GetType().IsGenericType && ex.GetType().GetGenericTypeDefinition() == definition;

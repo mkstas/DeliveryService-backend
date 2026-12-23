@@ -2,6 +2,9 @@ using Domain.Entities;
 
 namespace Domain.Abstractions.Repositories
 {
+    /// <summary>
+    /// Defines contract for ingredient repository.
+    /// </summary>
     public interface IIngredientRepository
     {
         Task CreateIngredientAsync(Ingredient ingredient);

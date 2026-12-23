@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 using Domain.Abstractions;
 using Domain.Helpers;
 
@@ -34,7 +34,13 @@ namespace Domain.Entities
         /// </summary>
         public string Address { get; private set; }
 
+        /// <summary>
+        /// Gets the delivery latitude.
+        /// </summary>
         public double? DeliveryLatitude { get; private set; }
+        /// <summary>
+        /// Gets the delivery longitude.
+        /// </summary>
         public double? DeliveryLongitude { get; private set; }
 
         /// <summary>
@@ -58,8 +64,17 @@ namespace Domain.Entities
         /// </summary>
         public string? CardNumber { get; private set; }
 
+        /// <summary>
+        /// Gets the route summary json.
+        /// </summary>
         public string? RouteSummaryJson { get; private set; }
+        /// <summary>
+        /// Gets the total distance km.
+        /// </summary>
         public decimal? TotalDistanceKm { get; private set; }
+        /// <summary>
+        /// Gets the estimated delivery minutes.
+        /// </summary>
         public int? EstimatedDeliveryMinutes { get; private set; }
 
         /// <summary>
@@ -68,8 +83,23 @@ namespace Domain.Entities
         public User User { get; private init; } = null!;
 
         private readonly List<OrderRestaurantPart> _restaurantParts = [];
+        /// <summary>
+        /// Gets the restaurant parts.
+        /// </summary>
         public IReadOnlyList<OrderRestaurantPart> RestaurantParts => _restaurantParts.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Order"/> class.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="status">The status.</param>
+        /// <param name="address">The address.</param>
+        /// <param name="deliveryLatitude">The delivery latitude.</param>
+        /// <param name="deliveryLongitude">The delivery longitude.</param>
+        /// <param name="cost">The cost.</param>
+        /// <param name="details">The details.</param>
+        /// <param name="comment">The comment.</param>
+        /// <param name="cardNumber">The card number.</param>
         [JsonConstructor]
         private Order(Guid userId, string status, string address, double? deliveryLatitude, double? deliveryLongitude, decimal cost, string? details, string? comment, string? cardNumber)
         {
@@ -116,6 +146,10 @@ namespace Domain.Entities
             return $"{CARD_NUMBER_MASK_PREFIX}{digits[^4..]}";
         }
 
+        /// <summary>
+        /// Changes status.
+        /// </summary>
+        /// <param name="newStatus">The new status.</param>
         public void ChangeStatus(string newStatus)
         {
             ValidationHelper.CheckNotNullOrEmpty(newStatus, nameof(newStatus));
@@ -124,6 +158,10 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes address.
+        /// </summary>
+        /// <param name="newAddress">The new address.</param>
         public void ChangeAddress(string newAddress)
         {
             ValidationHelper.CheckNotNullOrEmpty(newAddress, nameof(newAddress));
@@ -132,6 +170,11 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes delivery coordinates.
+        /// </summary>
+        /// <param name="latitude">The latitude.</param>
+        /// <param name="longitude">The longitude.</param>
         public void ChangeDeliveryCoordinates(double? latitude, double? longitude)
         {
             ValidateCoordinates(latitude, longitude);
@@ -140,6 +183,10 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes cost.
+        /// </summary>
+        /// <param name="newCost">The new cost.</param>
         public void ChangeCost(decimal newCost)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(newCost);
@@ -148,24 +195,42 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes details.
+        /// </summary>
+        /// <param name="newDetails">The new details.</param>
         public void ChangeDetails(string? newDetails)
         {
             Details = newDetails;
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes comment.
+        /// </summary>
+        /// <param name="newComment">The new comment.</param>
         public void ChangeComment(string? newComment)
         {
             Comment = newComment;
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Changes card number.
+        /// </summary>
+        /// <param name="newCardNumber">The new card number.</param>
         public void ChangeCardNumber(string? newCardNumber)
         {
             CardNumber = newCardNumber is null ? null : MaskCardNumber(newCardNumber);
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Sets route.
+        /// </summary>
+        /// <param name="routeSummaryJson">The route summary json.</param>
+        /// <param name="totalDistanceKm">The total distance km.</param>
+        /// <param name="estimatedDeliveryMinutes">The estimated delivery minutes.</param>
         public void SetRoute(string? routeSummaryJson, decimal? totalDistanceKm, int? estimatedDeliveryMinutes)
         {
             RouteSummaryJson = routeSummaryJson;
@@ -174,12 +239,21 @@ namespace Domain.Entities
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Adds restaurant part.
+        /// </summary>
+        /// <param name="part">The part.</param>
         public void AddRestaurantPart(OrderRestaurantPart part)
         {
             _restaurantParts.Add(part);
             UpdatedAt = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Validates coordinates.
+        /// </summary>
+        /// <param name="latitude">The latitude.</param>
+        /// <param name="longitude">The longitude.</param>
         private static void ValidateCoordinates(double? latitude, double? longitude)
         {
             if (latitude is null && longitude is null) return;

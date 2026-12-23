@@ -14,6 +14,10 @@ namespace Domain.Entities
         /// </summary>
         public string Name { get; private set; }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Specification"/> class.
+        /// </summary>
+        /// <param name="name">The name.</param>
         [JsonConstructor]
         private Specification(string name) => Name = name;
 

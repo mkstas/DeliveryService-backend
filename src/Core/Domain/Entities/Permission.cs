@@ -25,6 +25,11 @@ namespace Domain.Entities
         /// </summary>
         public IReadOnlyList<Role> Roles => _roles.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Permission"/> class.
+        /// </summary>
+        /// <param name="systemName">The system name.</param>
+        /// <param name="displayName">The display name.</param>
         [JsonConstructor]
         private Permission(string systemName, string displayName)
         {

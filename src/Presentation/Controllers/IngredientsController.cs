@@ -9,10 +9,18 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Presentation.Controllers
 {
+    /// <summary>
+    /// Provides API endpoints for ingredients.
+    /// </summary>
     [ApiController]
     [Route("[controller]")]
     public class IngredientsController(IIngredientService ingredientService) : ControllerBase
     {
+        /// <summary>
+        /// Creates ingredient async.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPost]
         [HasPermission(Permissions.Ingredients.Create)]
         public async Task<ActionResult> CreateIngredientAsync([FromBody] CreateIngredientRequest request)
@@ -22,6 +30,11 @@ namespace Presentation.Controllers
             return Created();
         }
 
+        /// <summary>
+        /// Gets ingredients async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <returns>A task containing the action result<i read only list<ingredient response>>.</returns>
         [HttpGet]
         [HasPermission(Permissions.Ingredients.Read)]
         public async Task<ActionResult<IReadOnlyList<IngredientResponse>>> GetIngredientsAsync([FromQuery] string? search)
@@ -31,6 +44,10 @@ namespace Presentation.Controllers
             return Ok(ingredients);
         }
 
+        /// <summary>
+        /// Gets catalog ingredients async.
+        /// </summary>
+        /// <returns>A task containing the action result<i read only list<ingredient response>>.</returns>
         [HttpGet("catalog")]
         [AllowAnonymous]
         public async Task<ActionResult<IReadOnlyList<IngredientResponse>>> GetCatalogIngredientsAsync()
@@ -40,6 +57,12 @@ namespace Presentation.Controllers
             return Ok(ingredients);
         }
 
+        /// <summary>
+        /// Gets ingredients page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<ingredient response>>.</returns>
         [HttpGet("page")]
         [HasPermission(Permissions.Ingredients.Read)]
         public async Task<ActionResult<PagedResponse<IngredientResponse>>> GetIngredientsPageAsync(
@@ -51,6 +74,11 @@ namespace Presentation.Controllers
             return Ok(ingredients.ToPaged(pagination));
         }
 
+        /// <summary>
+        /// Gets ingredient by id.
+        /// </summary>
+        /// <param name="ingredientId">The ingredient id.</param>
+        /// <returns>A task containing the action result<ingredient response>.</returns>
         [HttpGet("{ingredientId:guid}")]
         [HasPermission(Permissions.Ingredients.Read)]
         public async Task<ActionResult<IngredientResponse>> GetIngredientById([FromRoute] Guid ingredientId)
@@ -60,6 +88,12 @@ namespace Presentation.Controllers
             return Ok(ingredient);
         }
 
+        /// <summary>
+        /// Updates ingredient async.
+        /// </summary>
+        /// <param name="ingredientId">The ingredient id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpPut("{ingredientId:guid}")]
         [HasPermission(Permissions.Ingredients.Update)]
         public async Task<ActionResult> UpdateIngredientAsync(
@@ -71,6 +105,11 @@ namespace Presentation.Controllers
             return Ok();
         }
 
+        /// <summary>
+        /// Removes ingredient async.
+        /// </summary>
+        /// <param name="ingredientId">The ingredient id.</param>
+        /// <returns>A task containing the action result.</returns>
         [HttpDelete("{ingredientId:guid}")]
         [HasPermission(Permissions.Ingredients.Delete)]
         public async Task<ActionResult> RemoveIngredientAsync([FromRoute] Guid ingredientId)

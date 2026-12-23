@@ -1,5 +1,8 @@
-﻿namespace Application.DTOs.Orders
+namespace Application.DTOs.Orders
 {
+    /// <summary>
+    /// Represents order route stop response.
+    /// </summary>
     public record OrderRouteStopResponse(
         Guid? RestaurantId,
         Guid? RestaurantAddressId,

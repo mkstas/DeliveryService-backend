@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 using Domain.Abstractions;
 using Domain.Helpers;
 
@@ -31,6 +31,11 @@ namespace Domain.Entities
         /// </summary>
         public IReadOnlyList<RestaurantAddress> Addresses => _addresses.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Restaurant"/> class.
+        /// </summary>
+        /// <param name="name">The name.</param>
+        /// <param name="imageUrl">The image url.</param>
         [JsonConstructor]
         private Restaurant(string name, string? imageUrl)
         {

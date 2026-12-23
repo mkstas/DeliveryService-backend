@@ -2,6 +2,9 @@ using Application.DTOs.Ingredients;
 
 namespace Application.Abstractions.Services
 {
+    /// <summary>
+    /// Defines contract for ingredient service.
+    /// </summary>
     public interface IIngredientService
     {
         Task CreateIngredientAsync(CreateIngredientRequest request);

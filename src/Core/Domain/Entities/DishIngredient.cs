@@ -28,6 +28,11 @@ namespace Domain.Entities
         /// </summary>
         public Ingredient Ingredient { get; private init; } = null!;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DishIngredient"/> class.
+        /// </summary>
+        /// <param name="dishId">The dish id.</param>
+        /// <param name="ingredientId">The ingredient id.</param>
         [JsonConstructor]
         private DishIngredient(Guid dishId, Guid ingredientId)
         {

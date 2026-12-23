@@ -9,6 +9,10 @@ namespace Infrastructure.Persistence.Configurations
     /// </summary>
     internal class RestaurantConfiguration : IEntityTypeConfiguration<Restaurant>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<Restaurant> builder)
         {
             builder.ToTable("restaurants");

@@ -9,6 +9,9 @@ using Domain.Exceptions;
 
 namespace Application.Services
 {
+    /// <summary>
+    /// Provides dish operations.
+    /// </summary>
     internal class DishService(
         IDishRepository dishRepository,
         IRestaurantRepository restaurantRepository,
@@ -17,6 +20,11 @@ namespace Application.Services
         ICacheService cacheService,
         IStorageService storageService) : IDishService
     {
+        /// <summary>
+        /// Creates dish async.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task CreateDishAsync(CreateDishRequest request)
         {
             _ = await restaurantRepository.GetRestaurantByIdAsync(request.RestaurantId)
@@ -36,6 +44,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Dishes.All);
         }
 
+        /// <summary>
+        /// Gets dishes async.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns>A task containing the i read only list<dish response>.</returns>
         public async Task<IReadOnlyList<DishResponse>> GetDishesAsync(DishFilterQuery? filter = null)
         {
             filter ??= new DishFilterQuery();
@@ -119,6 +132,11 @@ namespace Application.Services
             return dish.Id;
         }
 
+        /// <summary>
+        /// Gets dish by id async.
+        /// </summary>
+        /// <param name="dishId">The dish id.</param>
+        /// <returns>A task containing the dish response.</returns>
         public async Task<DishResponse> GetDishByIdAsync(Guid dishId)
         {
             var dish = await dishRepository.GetDishByIdAsync(dishId)
@@ -127,6 +145,12 @@ namespace Application.Services
             return MapToDishResponse(dish);
         }
 
+        /// <summary>
+        /// Updates dish async.
+        /// </summary>
+        /// <param name="dishId">The dish id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateDishAsync(Guid dishId, UpdateDishRequest request)
         {
             var dish = await dishRepository.GetDishByIdAsync(dishId)
@@ -141,6 +165,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Dishes.All);
         }
 
+        /// <summary>
+        /// Removes dish async.
+        /// </summary>
+        /// <param name="dishId">The dish id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveDishAsync(Guid dishId)
         {
             var dish = await dishRepository.GetDishByIdAsync(dishId)
@@ -150,6 +179,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Dishes.All);
         }
 
+        /// <summary>
+        /// Maps to dish response.
+        /// </summary>
+        /// <param name="dish">The dish.</param>
+        /// <returns>The dish response.</returns>
         private static DishResponse MapToDishResponse(Dish dish)
         {
             return new DishResponse(
@@ -164,6 +198,11 @@ namespace Application.Services
                 [.. dish.Ingredients.Select(MapToDishIngredientResponse)]);
         }
 
+        /// <summary>
+        /// Maps to dish ingredient response.
+        /// </summary>
+        /// <param name="dishIngredient">The dish ingredient.</param>
+        /// <returns>The dish ingredient response.</returns>
         private static DishIngredientResponse MapToDishIngredientResponse(DishIngredient dishIngredient)
         {
             return new DishIngredientResponse(
@@ -172,6 +211,11 @@ namespace Application.Services
                 dishIngredient.Ingredient.Name);
         }
 
+        /// <summary>
+        /// Maps to dish specification response.
+        /// </summary>
+        /// <param name="specification">The specification.</param>
+        /// <returns>The dish specification response.</returns>
         private static DishSpecificationResponse MapToDishSpecificationResponse(DishSpecification specification)
         {
             return new DishSpecificationResponse(
@@ -266,6 +310,12 @@ namespace Application.Services
             await RemoveIngredientFromDishAsync(dish, dishIngredientId);
         }
 
+        /// <summary>
+        /// Gets user dish async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="dishId">The dish id.</param>
+        /// <returns>A task containing the dish.</returns>
         private async Task<Dish> GetUserDishAsync(Guid userId, Guid dishId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -280,6 +330,12 @@ namespace Application.Services
             return dish;
         }
 
+        /// <summary>
+        /// Adds ingredient to dish async.
+        /// </summary>
+        /// <param name="dish">The dish.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private async Task AddIngredientToDishAsync(Dish dish, AddDishIngredientRequest request)
         {
             var ingredient = await ingredientRepository.GetIngredientByIdAsync(request.IngredientId)
@@ -292,6 +348,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Dishes.All);
         }
 
+        /// <summary>
+        /// Removes ingredient from dish async.
+        /// </summary>
+        /// <param name="dish">The dish.</param>
+        /// <param name="dishIngredientId">The dish ingredient id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private async Task RemoveIngredientFromDishAsync(Dish dish, Guid dishIngredientId)
         {
             var dishIngredient = dish.Ingredients.FirstOrDefault(di => di.Id == dishIngredientId)

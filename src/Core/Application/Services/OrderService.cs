@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Application.Abstractions.Cache;
 using Application.Abstractions.Services;
 using Application.Common;
@@ -10,6 +10,9 @@ using Domain.Exceptions;
 
 namespace Application.Services
 {
+    /// <summary>
+    /// Provides order operations.
+    /// </summary>
     internal class OrderService(
         IOrderRepository orderRepository,
         IUserRepository userRepository,
@@ -17,6 +20,12 @@ namespace Application.Services
         IDishRepository dishRepository,
         ICacheService cacheService) : IOrderService
     {
+        /// <summary>
+        /// Creates order async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task CreateOrderAsync(Guid userId, CreateOrderRequest request)
         {
             _ = await userRepository.GetUserByIdAsync(userId)
@@ -69,18 +78,33 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Gets orders async.
+        /// </summary>
+        /// <returns>A task containing the i read only list<order response>.</returns>
         public async Task<IReadOnlyList<OrderResponse>> GetOrdersAsync()
         {
             var orders = await orderRepository.GetOrdersWithDetailsAsync();
             return [.. orders.Select(o => MapToResponse(o))];
         }
 
+        /// <summary>
+        /// Gets orders by user async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>A task containing the i read only list<order response>.</returns>
         public async Task<IReadOnlyList<OrderResponse>> GetOrdersByUserAsync(Guid userId)
         {
             var orders = await orderRepository.GetOrdersByUserAsync(userId);
             return [.. orders.Select(o => MapToResponse(o))];
         }
 
+        /// <summary>
+        /// Gets orders by restaurant async.
+        /// </summary>
+        /// <param name="managerUserId">The manager user id.</param>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <returns>A task containing the i read only list<order response>.</returns>
         public async Task<IReadOnlyList<OrderResponse>> GetOrdersByRestaurantAsync(Guid managerUserId, Guid restaurantId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(managerUserId)
@@ -92,6 +116,11 @@ namespace Application.Services
             return [.. orders.Select(o => MapToResponse(o, restaurantId))];
         }
 
+        /// <summary>
+        /// Gets order by id async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <returns>A task containing the order response.</returns>
         public async Task<OrderResponse> GetOrderByIdAsync(Guid orderId)
         {
             var order = await orderRepository.GetOrderByIdWithDetailsAsync(orderId)
@@ -99,6 +128,12 @@ namespace Application.Services
             return MapToResponse(order);
         }
 
+        /// <summary>
+        /// Updates order async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateOrderAsync(Guid orderId, UpdateOrderRequest request)
         {
             var order = await orderRepository.GetOrderByIdAsync(orderId)
@@ -116,6 +151,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Updates order status async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateOrderStatusAsync(Guid orderId, UpdateOrderStatusRequest request)
         {
             var order = await orderRepository.GetOrderByIdWithDetailsAsync(orderId)
@@ -130,6 +171,14 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Updates order part status async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="partId">The part id.</param>
+        /// <param name="managerUserId">The manager user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateOrderPartStatusAsync(Guid orderId, Guid partId, Guid managerUserId, UpdateOrderPartStatusRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(managerUserId)
@@ -160,6 +209,14 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Assigns order part address async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <param name="partId">The part id.</param>
+        /// <param name="managerUserId">The manager user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AssignOrderPartAddressAsync(Guid orderId, Guid partId, Guid managerUserId, AssignOrderPartAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(managerUserId)
@@ -182,6 +239,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Removes order async.
+        /// </summary>
+        /// <param name="orderId">The order id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveOrderAsync(Guid orderId)
         {
             var order = await orderRepository.GetOrderByIdAsync(orderId)
@@ -191,12 +253,21 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Orders.All);
         }
 
+        /// <summary>
+        /// Ensures known status.
+        /// </summary>
+        /// <param name="status">The status.</param>
         private static void EnsureKnownStatus(string status)
         {
             if (!OrderStatuses.All.Contains(status))
                 throw new ArgumentException($"Unknown order status '{status}'.", nameof(status));
         }
 
+        /// <summary>
+        /// Validates part transition.
+        /// </summary>
+        /// <param name="current">The current.</param>
+        /// <param name="next">The next.</param>
         private static void ValidatePartTransition(string current, string next)
         {
             if (current == next) return;
@@ -216,6 +287,10 @@ namespace Application.Services
                 throw new InvalidOperationException($"Cannot change part status from '{current}' to '{next}'.");
         }
 
+        /// <summary>
+        /// Recalculates aggregate status.
+        /// </summary>
+        /// <param name="order">The order.</param>
         private static void RecalculateAggregateStatus(Order order)
         {
             if (order.RestaurantParts.Count == 0) return;
@@ -234,6 +309,10 @@ namespace Application.Services
             order.ChangeStatus(aggregate);
         }
 
+        /// <summary>
+        /// Tries to calculate route.
+        /// </summary>
+        /// <param name="order">The order.</param>
         private static void TryCalculateRoute(Order order)
         {
             if (order.DeliveryLatitude is null || order.DeliveryLongitude is null) return;
@@ -255,6 +334,12 @@ namespace Application.Services
             order.SetRoute(OrderRouteSerializer.Serialize(route.Value.Stops), route.Value.DistanceKm, route.Value.EtaMinutes);
         }
 
+        /// <summary>
+        /// Maps to response.
+        /// </summary>
+        /// <param name="order">The order.</param>
+        /// <param name="restaurantIdForContext">The restaurant id for context.</param>
+        /// <returns>The order response.</returns>
         private static OrderResponse MapToResponse(Order order, Guid? restaurantIdForContext = null)
         {
             var details = OrderDetailsSerializer.Deserialize(order.Details);
@@ -288,6 +373,13 @@ namespace Application.Services
                 parts);
         }
 
+        /// <summary>
+        /// Maps part.
+        /// </summary>
+        /// <param name="order">The order.</param>
+        /// <param name="part">The part.</param>
+        /// <param name="restaurantIdForContext">The restaurant id for context.</param>
+        /// <returns>The order part response.</returns>
         private static OrderPartResponse MapPart(Order order, OrderRestaurantPart part, Guid? restaurantIdForContext)
         {
             var includeAddresses = restaurantIdForContext is null || restaurantIdForContext == part.RestaurantId;

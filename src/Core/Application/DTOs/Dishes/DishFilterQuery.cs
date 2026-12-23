@@ -7,18 +7,39 @@ namespace Application.DTOs.Dishes
     /// </summary>
     public sealed class DishFilterQuery : IValidatableObject
     {
+        /// <summary>
+        /// Gets the search.
+        /// </summary>
         public string? Search { get; set; }
 
+        /// <summary>
+        /// Gets the min price.
+        /// </summary>
         public decimal? MinPrice { get; set; }
 
+        /// <summary>
+        /// Gets the max price.
+        /// </summary>
         public decimal? MaxPrice { get; set; }
 
+        /// <summary>
+        /// Gets the category id.
+        /// </summary>
         public Guid? CategoryId { get; set; }
 
+        /// <summary>
+        /// Gets the restaurant ids.
+        /// </summary>
         public List<Guid>? RestaurantIds { get; set; }
 
+        /// <summary>
+        /// Gets the ingredient ids.
+        /// </summary>
         public List<Guid>? IngredientIds { get; set; }
 
+        /// <summary>
+        /// Gets a value indicating whether is empty.
+        /// </summary>
         public bool IsEmpty =>
             string.IsNullOrWhiteSpace(Search) &&
             MinPrice is null &&
@@ -27,6 +48,11 @@ namespace Application.DTOs.Dishes
             (RestaurantIds is null || RestaurantIds.Count == 0) &&
             (IngredientIds is null || IngredientIds.Count == 0);
 
+        /// <summary>
+        /// Validates.
+        /// </summary>
+        /// <param name="validationContext">The validation context.</param>
+        /// <returns>The i enumerable validation result.</returns>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (MinPrice is < 0)

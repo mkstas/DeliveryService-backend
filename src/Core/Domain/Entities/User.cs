@@ -45,6 +45,12 @@ namespace Domain.Entities
         /// </summary>
         public IReadOnlyList<Role> Roles => _roles.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="User"/> class.
+        /// </summary>
+        /// <param name="emailAddress">The email address.</param>
+        /// <param name="passwordHash">The password hash.</param>
+        /// <param name="name">The name.</param>
         [JsonConstructor]
         private User(string emailAddress, string passwordHash, string name)
         {

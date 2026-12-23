@@ -91,6 +91,12 @@ namespace Presentation.Controllers
             return Ok(dishes);
         }
 
+        /// <summary>
+        /// Gets my dishes page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<dish response>>.</returns>
         [HttpGet("me/page")]
         [HasPermission(Permissions.Dishes.Read)]
         public async Task<ActionResult<PagedResponse<DishResponse>>> GetMyDishesPageAsync(

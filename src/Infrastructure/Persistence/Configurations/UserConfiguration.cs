@@ -9,6 +9,10 @@ namespace Infrastructure.Persistence.Configurations
     /// </summary>
     internal class UserConfiguration : IEntityTypeConfiguration<User>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.ToTable("users");

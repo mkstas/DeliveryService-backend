@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Application.Abstractions.Auth;
@@ -14,6 +14,11 @@ namespace Infrastructure.AuthService.Jwt
     {
         private readonly JwtOptions _options = options.Value;
 
+        /// <summary>
+        /// Creates claims.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns>The claim[].</returns>
         private static Claim[] CreateClaims(Guid id)
         {
             return

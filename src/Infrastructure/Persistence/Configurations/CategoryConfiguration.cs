@@ -9,6 +9,10 @@ namespace Infrastructure.Persistence.Configurations
     /// </summary>
     internal class CategoryConfiguration : IEntityTypeConfiguration<Category>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<Category> builder)
         {
             builder.ToTable("categories");

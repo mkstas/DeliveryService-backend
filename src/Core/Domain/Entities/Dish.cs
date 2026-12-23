@@ -67,6 +67,15 @@ namespace Domain.Entities
         /// </summary>
         public IReadOnlyList<CartItem> CartItems => _cartItems.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Dish"/> class.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="categoryId">The category id.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="price">The price.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="imageUrl">The image url.</param>
         [JsonConstructor]
         private Dish(Guid restaurantId, Guid categoryId, string name, decimal price, string? description, string? imageUrl)
         {

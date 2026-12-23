@@ -1,11 +1,18 @@
-﻿using Domain.Entities;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Persistence.Configurations
 {
+    /// <summary>
+    /// Configures the EF Core mapping for the order item entity.
+    /// </summary>
     internal class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<OrderItem> builder)
         {
             builder.ToTable("order_items");

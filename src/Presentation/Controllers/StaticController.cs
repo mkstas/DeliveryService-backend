@@ -238,6 +238,11 @@ namespace Presentation.Controllers
             return NoContent();
         }
 
+        /// <summary>
+        /// Gets image extension.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <returns>The string.</returns>
         private static string GetImageExtension(IFormFile? file)
         {
             if (file is null || file.Length == 0)

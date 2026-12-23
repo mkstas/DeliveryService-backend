@@ -1,12 +1,23 @@
-﻿using Application.DTOs.Orders;
+using Application.DTOs.Orders;
 
 namespace Application.Common
 {
+    /// <summary>
+    /// Represents delivery route calculator.
+    /// </summary>
     internal static class DeliveryRouteCalculator
     {
         private const double AverageSpeedKmh = 25d;
         private const int PickupMinutesPerStop = 7;
 
+        /// <summary>
+        /// Calculates.
+        /// </summary>
+        /// <param name="Stops">The stops.</param>
+        /// <param name="DistanceKm">The distance km.</param>
+        /// <param name="pickupStops">The pickup stops.</param>
+        /// <param name="destination">The destination.</param>
+        /// <returns>The (i read only list order route stop response stops, decimal distance km, int eta minutes).</returns>
         public static (IReadOnlyList<OrderRouteStopResponse> Stops, decimal DistanceKm, int EtaMinutes)? Calculate(
             IReadOnlyList<OrderRouteStopResponse> pickupStops,
             OrderRouteStopResponse destination)
@@ -39,6 +50,12 @@ namespace Application.Common
             return (ordered, Math.Round((decimal)totalKm, 2), Math.Max(eta, 1));
         }
 
+        /// <summary>
+        /// Gets best order.
+        /// </summary>
+        /// <param name="stops">The stops.</param>
+        /// <param name="destination">The destination.</param>
+        /// <returns>The i read only list int.</returns>
         private static IReadOnlyList<int> GetBestOrder(IReadOnlyList<OrderRouteStopResponse> stops, OrderRouteStopResponse destination)
         {
             var indexes = Enumerable.Range(0, stops.Count).ToArray();
@@ -65,6 +82,11 @@ namespace Application.Common
             return best;
         }
 
+        /// <summary>
+        /// Performs permute operation.
+        /// </summary>
+        /// <param name="items">The items.</param>
+        /// <returns>The i enumerable i read only list int.</returns>
         private static IEnumerable<IReadOnlyList<int>> Permute(int[] items)
         {
             var results = new List<IReadOnlyList<int>>();
@@ -72,6 +94,12 @@ namespace Application.Common
             return results;
         }
 
+        /// <summary>
+        /// Performs permute recursive operation.
+        /// </summary>
+        /// <param name="items">The items.</param>
+        /// <param name="start">The start.</param>
+        /// <param name="results">The results.</param>
         private static void PermuteRecursive(int[] items, int start, List<IReadOnlyList<int>> results)
         {
             if (start == items.Length - 1)
@@ -88,6 +116,14 @@ namespace Application.Common
             }
         }
 
+        /// <summary>
+        /// Performs haversine km operation.
+        /// </summary>
+        /// <param name="lat1">The lat1.</param>
+        /// <param name="lon1">The lon1.</param>
+        /// <param name="lat2">The lat2.</param>
+        /// <param name="lon2">The lon2.</param>
+        /// <returns>The double.</returns>
         public static double HaversineKm(double lat1, double lon1, double lat2, double lon2)
         {
             const double radiusKm = 6371d;
@@ -99,6 +135,11 @@ namespace Application.Common
             return radiusKm * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
         }
 
+        /// <summary>
+        /// Performs degrees to radians operation.
+        /// </summary>
+        /// <param name="degrees">The degrees.</param>
+        /// <returns>The double.</returns>
         private static double DegreesToRadians(double degrees) => degrees * Math.PI / 180d;
     }
 }

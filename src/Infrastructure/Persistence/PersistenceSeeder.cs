@@ -1,4 +1,4 @@
-﻿using Application.Abstractions.Cache;
+using Application.Abstractions.Cache;
 using Application.Common;
 using Domain.Abstractions.Permissions;
 using Domain.Entities;
@@ -7,8 +7,17 @@ using Microsoft.Extensions.Configuration;
 
 namespace Infrastructure.Persistence
 {
+    /// <summary>
+    /// Seeds persistence data.
+    /// </summary>
     internal static class PersistenceSeeder
     {
+        /// <summary>
+        /// Seeds async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <param name="configuration">The configuration.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public static async Task SeedAsync(PersistenceDbContext context, IConfiguration configuration)
         {
             var existingPermissions = await context.Permissions.ToListAsync();
@@ -43,6 +52,13 @@ namespace Infrastructure.Persistence
             await DemoDataSeeder.SeedAsync(context);
         }
 
+        /// <summary>
+        /// Seeds administrator user async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <param name="configuration">The configuration.</param>
+        /// <param name="administratorRole">The administrator role.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private static async Task SeedAdministratorUserAsync(
             PersistenceDbContext context,
             IConfiguration configuration,
@@ -75,6 +91,12 @@ namespace Infrastructure.Persistence
             }
         }
 
+        /// <summary>
+        /// Seeds role async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <param name="roleName">The role name.</param>
+        /// <returns>A task containing the role.</returns>
         private static async Task<Role> SeedRoleAsync(PersistenceDbContext context, string roleName)
         {
             var role = await context.Roles
@@ -90,6 +112,12 @@ namespace Infrastructure.Persistence
             return role;
         }
 
+        /// <summary>
+        /// Seeds role permissions.
+        /// </summary>
+        /// <param name="role">The role.</param>
+        /// <param name="systemNames">The system names.</param>
+        /// <param name="permissions">The permissions.</param>
         private static void SeedRolePermissions(Role role, IEnumerable<string> systemNames, IReadOnlyList<Permission> permissions)
         {
             var desiredNames = systemNames.ToHashSet();

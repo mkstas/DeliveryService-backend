@@ -31,6 +31,11 @@ namespace Domain.Entities
         /// </summary>
         public IReadOnlyList<User> Users => _users.AsReadOnly();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Role"/> class.
+        /// </summary>
+        /// <param name="name">The name.</param>
+        /// <param name="isBuiltIn">The is built in.</param>
         [JsonConstructor]
         private Role(string name, bool isBuiltIn = false)
         {

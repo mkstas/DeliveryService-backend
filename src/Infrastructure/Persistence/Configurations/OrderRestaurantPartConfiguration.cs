@@ -1,11 +1,18 @@
-﻿using Domain.Entities;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Persistence.Configurations
 {
+    /// <summary>
+    /// Configures the EF Core mapping for the order restaurant part entity.
+    /// </summary>
     internal class OrderRestaurantPartConfiguration : IEntityTypeConfiguration<OrderRestaurantPart>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<OrderRestaurantPart> builder)
         {
             builder.ToTable("order_restaurant_parts");

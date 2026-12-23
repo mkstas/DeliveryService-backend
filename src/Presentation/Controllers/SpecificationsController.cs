@@ -44,6 +44,12 @@ namespace Presentation.Controllers
             return Ok(specifications);
         }
 
+        /// <summary>
+        /// Gets specifications page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<specification response>>.</returns>
         [HttpGet("page")]
         [HasPermission(Permissions.Specifications.Read)]
         public async Task<ActionResult<PagedResponse<SpecificationResponse>>> GetSpecificationsPageAsync(

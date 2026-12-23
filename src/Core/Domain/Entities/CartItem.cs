@@ -33,6 +33,12 @@ namespace Domain.Entities
         /// </summary>
         public Dish Dish { get; private init; } = null!;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CartItem"/> class.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="dishId">The dish id.</param>
+        /// <param name="quantity">The quantity.</param>
         [JsonConstructor]
         private CartItem(Guid userId, Guid dishId, int quantity)
         {

@@ -1,4 +1,4 @@
-﻿using Application.Abstractions.Cache;
+using Application.Abstractions.Cache;
 using Application.Abstractions.Services;
 using Application.Abstractions.Storage;
 using Application.DTOs.Restaurants;
@@ -19,12 +19,22 @@ namespace Application.Services
         ICacheService cacheService,
         IStorageService storageService) : IRestaurantService
     {
+        /// <summary>
+        /// Creates restaurant async.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task CreateRestaurantAsync(CreateRestaurantRequest request)
         {
             await restaurantRepository.CreateRestaurantAsync(Restaurant.Create(request.Name, request.ImageUrl));
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Gets restaurants async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <returns>A task containing the i read only list<restaurant response>.</returns>
         public async Task<IReadOnlyList<RestaurantResponse>> GetRestaurantsAsync(string? search = null)
         {
             if (string.IsNullOrWhiteSpace(search))
@@ -48,6 +58,11 @@ namespace Application.Services
             return [.. filteredRestaurants.Select(MapToRestaurantResponse)];
         }
 
+        /// <summary>
+        /// Gets restaurant by id async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <returns>A task containing the restaurant response.</returns>
         public async Task<RestaurantResponse> GetRestaurantByIdAsync(Guid restaurantId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -56,6 +71,11 @@ namespace Application.Services
             return MapToRestaurantResponse(restaurant);
         }
 
+        /// <summary>
+        /// Gets user restaurant async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>A task containing the restaurant response.</returns>
         public async Task<RestaurantResponse> GetUserRestaurantAsync(Guid userId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -64,6 +84,12 @@ namespace Application.Services
             return MapToRestaurantResponse(restaurant);
         }
 
+        /// <summary>
+        /// Updates user restaurant async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateUserRestaurantAsync(Guid userId, UpdateRestaurantRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -75,6 +101,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Adds user restaurant address async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AddUserRestaurantAddressAsync(Guid userId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -86,6 +118,13 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Updates user restaurant address async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="addressId">The address id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateUserRestaurantAddressAsync(Guid userId, Guid addressId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -101,6 +140,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Removes user restaurant address async.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="addressId">The address id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveUserRestaurantAddressAsync(Guid userId, Guid addressId)
         {
             var restaurant = await restaurantRepository.GetUserRestaurantAsync(userId)
@@ -115,6 +160,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Updates restaurant async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateRestaurantAsync(Guid restaurantId, UpdateRestaurantRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -127,6 +178,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Adds restaurant user async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AddRestaurantUserAsync(Guid restaurantId, AddRestaurantUserRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -153,6 +210,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Users.All);
         }
 
+        /// <summary>
+        /// Removes restaurant user async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="userId">The user id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveRestaurantUserAsync(Guid restaurantId, Guid userId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -180,6 +243,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Users.All);
         }
 
+        /// <summary>
+        /// Adds restaurant address async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AddRestaurantAddressAsync(Guid restaurantId, AddRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -191,6 +260,12 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Removes restaurant address async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="addressId">The address id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveRestaurantAddressAsync(Guid restaurantId, Guid addressId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -205,6 +280,13 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Updates restaurant address async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="addressId">The address id.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task UpdateRestaurantAddressAsync(Guid restaurantId, Guid addressId, UpdateRestaurantAddressRequest request)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -220,6 +302,11 @@ namespace Application.Services
             await cacheService.RemoveAsync(CacheKeys.Restaurants.All);
         }
 
+        /// <summary>
+        /// Maps to restaurant response.
+        /// </summary>
+        /// <param name="restaurant">The restaurant.</param>
+        /// <returns>The restaurant response.</returns>
         private static RestaurantResponse MapToRestaurantResponse(Restaurant restaurant)
         {
             return new RestaurantResponse(
@@ -230,6 +317,14 @@ namespace Application.Services
                 [.. restaurant.Users.Select(u => new RestaurantUserResponse(u.Id, u.EmailAddress, u.Name, u.ImageUrl))]);
         }
 
+        /// <summary>
+        /// Uploads restaurant image async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <param name="stream">The stream.</param>
+        /// <param name="contentType">The content type.</param>
+        /// <param name="extension">The extension.</param>
+        /// <returns>A task containing the string.</returns>
         public async Task<string> UploadRestaurantImageAsync(Guid restaurantId, Stream stream, string contentType, string extension)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)
@@ -254,11 +349,22 @@ namespace Application.Services
             return newImageName;
         }
 
+        /// <summary>
+        /// Gets restaurant image async.
+        /// </summary>
+        /// <param name="Stream">The stream.</param>
+        /// <param name="imageName">The image name.</param>
+        /// <returns>A task containing the (stream stream, string content type).</returns>
         public async Task<(Stream Stream, string ContentType)> GetRestaurantImageAsync(string imageName)
         {
             return await storageService.DownloadFileAsync(imageName);
         }
 
+        /// <summary>
+        /// Removes restaurant image async.
+        /// </summary>
+        /// <param name="restaurantId">The restaurant id.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task RemoveRestaurantImageAsync(Guid restaurantId)
         {
             var restaurant = await restaurantRepository.GetRestaurantByIdAsync(restaurantId)

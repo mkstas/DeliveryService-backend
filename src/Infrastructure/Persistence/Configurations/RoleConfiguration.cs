@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,6 +9,10 @@ namespace Infrastructure.Persistence.Configurations
     /// </summary>
     internal class RoleConfiguration : IEntityTypeConfiguration<Role>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<Role> builder)
         {
             builder.ToTable("roles");

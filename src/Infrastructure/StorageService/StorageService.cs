@@ -77,6 +77,10 @@ namespace Infrastructure.StorageService
             await s3Client.DeleteObjectAsync(_bucketName, objectName);
         }
 
+        /// <summary>
+        /// Ensures bucket async.
+        /// </summary>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private async Task EnsureBucketAsync()
         {
             if (!await AmazonS3Util.DoesS3BucketExistV2Async(s3Client, _bucketName))

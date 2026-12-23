@@ -9,6 +9,10 @@ namespace Infrastructure.Persistence.Configurations
     /// </summary>
     internal class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<Ingredient> builder)
         {
             builder.ToTable("ingredients");

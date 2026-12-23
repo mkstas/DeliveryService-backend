@@ -32,6 +32,12 @@ namespace Presentation.Controllers
             return Ok(users);
         }
 
+        /// <summary>
+        /// Gets users page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<user response>>.</returns>
         [HttpGet("page")]
         [HasPermission(Permissions.Users.Read)]
         public async Task<ActionResult<PagedResponse<UserResponse>>> GetUsersPageAsync(

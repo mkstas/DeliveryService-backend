@@ -1,5 +1,8 @@
-﻿namespace Application.DTOs.Restaurants
+namespace Application.DTOs.Restaurants
 {
+    /// <summary>
+    /// Represents restaurant address option response.
+    /// </summary>
     public record RestaurantAddressOptionResponse(
         Guid Id,
         string Address,

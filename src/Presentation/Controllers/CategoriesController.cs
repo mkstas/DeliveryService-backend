@@ -43,6 +43,12 @@ namespace Presentation.Controllers
             return Ok(categories);
         }
 
+        /// <summary>
+        /// Gets categories page async.
+        /// </summary>
+        /// <param name="search">The search.</param>
+        /// <param name="pagination">The pagination.</param>
+        /// <returns>A task containing the action result<paged response<category response>>.</returns>
         [HttpGet("page")]
         public async Task<ActionResult<PagedResponse<CategoryResponse>>> GetCategoriesPageAsync(
             [FromQuery] string? search,

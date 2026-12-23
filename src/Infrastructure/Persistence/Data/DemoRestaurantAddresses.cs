@@ -1,9 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace Infrastructure.Persistence.Data
 {
+    /// <summary>
+    /// Represents demo restaurant addresses.
+    /// </summary>
     internal static class DemoRestaurantAddresses
     {
+        /// <summary>
+        /// Gets the all.
+        /// </summary>
         public static IReadOnlyList<DemoRestaurantAddress> All { get; } =
         [
             new("Киров, Кировская область, ул. Ленина, 96", 58.602533, 49.666798),
@@ -33,5 +39,11 @@ namespace Infrastructure.Persistence.Data
         ];
     }
 
+    /// <summary>
+    /// Represents demo restaurant address.
+    /// </summary>
+    /// <param name="Address">The address.</param>
+    /// <param name="Latitude">The latitude.</param>
+    /// <param name="Longitude">The longitude.</param>
     internal sealed record DemoRestaurantAddress(string Address, double Latitude, double Longitude);
 }

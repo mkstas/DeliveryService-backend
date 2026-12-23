@@ -1,4 +1,4 @@
-﻿using Application.Common;
+using Application.Common;
 using Domain.Abstractions.Permissions;
 using Domain.Entities;
 using Infrastructure.Persistence.Data;
@@ -6,8 +6,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence
 {
+    /// <summary>
+    /// Seeds demo data data.
+    /// </summary>
     internal static class DemoDataSeeder
     {
+        /// <summary>
+        /// Seeds async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public static async Task SeedAsync(PersistenceDbContext context)
         {
             var roleNames = new[] { RoleNames.Client, RoleNames.Manager };
@@ -25,6 +33,12 @@ namespace Infrastructure.Persistence
             await SeedMissingRestaurantAddressesAsync(context);
         }
 
+        /// <summary>
+        /// Seeds full demo data async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <param name="roleNames">The role names.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private static async Task SeedFullDemoDataAsync(PersistenceDbContext context, string[] roleNames)
         {
             roleNames = roleNames.ToArray();
@@ -107,6 +121,11 @@ namespace Infrastructure.Persistence
             await SeedMissingRestaurantAddressesAsync(context);
         }
 
+        /// <summary>
+        /// Seeds missing restaurant addresses async.
+        /// </summary>
+        /// <param name="context">The context.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private static async Task SeedMissingRestaurantAddressesAsync(PersistenceDbContext context)
         {
             var restaurants = await context.Restaurants

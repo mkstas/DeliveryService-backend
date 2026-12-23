@@ -58,6 +58,12 @@ namespace Application.Common
             return CryptographicOperations.FixedTimeEquals(storedHash, computedHash);
         }
 
+        /// <summary>
+        /// Converts to hash.
+        /// </summary>
+        /// <param name="password">The password.</param>
+        /// <param name="salt">The salt.</param>
+        /// <returns>The byte[].</returns>
         private static byte[] ToHash(string password, byte[] salt)
         {
             using var argon2id = new Argon2id(Encoding.UTF8.GetBytes(password))

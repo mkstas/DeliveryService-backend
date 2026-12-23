@@ -4,8 +4,15 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Persistence.Configurations
 {
+    /// <summary>
+    /// Configures the EF Core mapping for the dish ingredient entity.
+    /// </summary>
     internal class DishIngredientConfiguration : IEntityTypeConfiguration<DishIngredient>
     {
+        /// <summary>
+        /// Configures the entity type mapping.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
         public void Configure(EntityTypeBuilder<DishIngredient> builder)
         {
             builder.ToTable("dish_ingredients");

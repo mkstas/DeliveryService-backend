@@ -34,6 +34,12 @@ namespace Domain.Entities
         /// </summary>
         public Specification Specification { get; private init; } = null!;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DishSpecification"/> class.
+        /// </summary>
+        /// <param name="dishId">The dish id.</param>
+        /// <param name="specificationId">The specification id.</param>
+        /// <param name="value">The value.</param>
         [JsonConstructor]
         private DishSpecification(Guid dishId, Guid specificationId, string value)
         {

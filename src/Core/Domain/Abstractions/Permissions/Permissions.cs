@@ -167,22 +167,40 @@ namespace Domain.Abstractions.Permissions
             ];
         }
 
+        /// <summary>
+        /// Permissions related to ingredient management.
+        /// </summary>
         public static class Ingredients
         {
+            /// <summary>
+            /// The permission to create ingredients.
+            /// </summary>
             public const string Create = "ingredients.create";
 
+            /// <summary>
+            /// The permission to read ingredients.
+            /// </summary>
             public const string Read = "ingredients.read";
 
+            /// <summary>
+            /// The permission to update ingredients.
+            /// </summary>
             public const string Update = "ingredients.update";
 
+            /// <summary>
+            /// The permission to delete ingredients.
+            /// </summary>
             public const string Delete = "ingredients.delete";
 
+            /// <summary>
+            /// The catalog of ingredient definitions.
+            /// </summary>
             public static readonly Definition[] Catalog =
             [
-                new(Create, "Создание ингредиентов"),
-                new(Read, "Чтение ингредиентов"),
-                new(Update, "Обновление ингредиентов"),
-                new(Delete, "Удаление ингредиентов"),
+                new(Create, "���?���?���?��� ��?�?�?��?���?�'�?�?"),
+                new(Read, "��'��?��� ��?�?�?��?���?�'�?�?"),
+                new(Update, "�?�+�?�?�?�>��?��� ��?�?�?��?���?�'�?�?"),
+                new(Delete, "�?�?���>��?��� ��?�?�?��?���?�'�?�?"),
             ];
         }
 

@@ -258,6 +258,11 @@ namespace Application.Services
             return [.. filteredUsers.Select(MapToResponse)];
         }
 
+        /// <summary>
+        /// Maps to response.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <returns>The user response.</returns>
         private static UserResponse MapToResponse(User user)
         {
             return new UserResponse(user.Id, user.EmailAddress, user.Name, user.ImageUrl, user.RestaurantId,
